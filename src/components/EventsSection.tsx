@@ -11,6 +11,7 @@ import {
   X,
 } from "lucide-react";
 import type { ClubEvent } from "@/types/club";
+import { logHostRecord, saveActiveStudentIdentity } from "@/lib/recordClient";
 
 interface EventRegistration {
   eventId: string;
@@ -120,6 +121,16 @@ export function EventsSection({ events }: { events: ClubEvent[] }) {
     } catch {
       // Ignore storage write errors
     }
+    saveActiveStudentIdentity(nextReg.name, nextReg.email);
+    void logHostRecord({
+      type: "event",
+      eventId: activeEvent.id,
+      eventTitle: activeEvent.title,
+      name: nextReg.name,
+      email: nextReg.email,
+      branch: nextReg.branch,
+      year: nextReg.year,
+    });
     setActiveEvent(null);
     setName("");
     setEmail("");

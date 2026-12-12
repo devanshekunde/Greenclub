@@ -1,15 +1,29 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { Award, Check, RotateCcw } from "lucide-react";
+import { Award, Check, RotateCcw, UserCheck } from "lucide-react";
 import type { ChallengesData } from "@/types/club";
+import {
+  getActiveStudentIdentity,
+  getOrCreateSessionId,
+  logHostRecord,
+  saveActiveStudentIdentity,
+} from "@/lib/recordClient";
 
 const STORAGE_KEY = "tcet-green-challenges-done";
 
 export function ChallengesSection({ data }: { data: ChallengesData }) {
   const [completedIds, setCompletedIds] = useState<string[]>([]);
+  const [studentName, setStudentName] = useState("");
+  const [studentEmail, setStudentEmail] = useState("");
+  const [sessionId, setSessionId] = useState("browser-session");
+  const [identitySaved, setIdentitySaved] = useState(false);
 
   useEffect(() => {
+    setSessionId(getOrCreateSessionId());
+    const identity = getActiveStudentIdentity();
+    setStudentName(identity.name);
+    setStudentEmail(identity.email);
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved) setCompletedIds(JSON.parse(saved));
@@ -18,18 +32,52 @@ export function ChallengesSection({ data }: { data: ChallengesData }) {
     }
   }, []);
 
+  const computePointsAndBadges = (ids: string[]) => {
+    const pts = data.challenges
+      .filter((c) => ids.includes(c.id))
+      .reduce((sum, c) => sum + c.points, 0);
+    const unlocked = data.badges
+      .filter((b) => pts >= b.threshold)
+      .map((b) => b.title);
+    return { pts, unlocked };
+  };
+
+  const handleIdentitySave = (e: React.FormEvent) => {
+    e.preventDefault();
+    saveActiveStudentIdentity(studentName, studentEmail);
+    setIdentitySaved(true);
+    window.setTimeout(() => setIdentitySaved(false), 2500);
+  };
+
   const toggleChallenge = (id: string) => {
-    setCompletedIds((prev) => {
-      const next = prev.includes(id)
-        ? prev.filter((item) => item !== id)
-        : [...prev, id];
-      try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // Ignore storage write errors
-      }
-      return next;
-    });
+    const challenge = data.challenges.find((c) => c.id === id);
+    const wasDone = completedIds.includes(id);
+    const next = wasDone
+      ? completedIds.filter((item) => item !== id)
+      : [...completedIds, id];
+
+    setCompletedIds(next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage write errors
+    }
+
+    if (challenge) {
+      const { pts, unlocked } = computePointsAndBadges(next);
+      void logHostRecord({
+        type: "challenge",
+        studentName: studentName.trim() || "Guest",
+        studentEmail: studentEmail.trim() || "Not provided",
+        sessionId,
+        action: wasDone ? "Unchecked" : "Completed",
+        challengeId: challenge.id,
+        challengeTitle: challenge.title,
+        pointsDelta: wasDone ? -challenge.points : challenge.points,
+        totalPoints: pts,
+        unlockedBadges: unlocked,
+      });
+    }
   };
 
   const resetDemo = () => {
@@ -39,6 +87,18 @@ export function ChallengesSection({ data }: { data: ChallengesData }) {
     } catch {
       // Ignore storage errors
     }
+    void logHostRecord({
+      type: "challenge",
+      studentName: studentName.trim() || "Guest",
+      studentEmail: studentEmail.trim() || "Not provided",
+      sessionId,
+      action: "Reset",
+      challengeId: "all",
+      challengeTitle: "Reset Weekly Checklist",
+      pointsDelta: 0,
+      totalPoints: 0,
+      unlockedBadges: [],
+    });
   };
 
   const totalPoints = useMemo(
@@ -100,6 +160,52 @@ export function ChallengesSection({ data }: { data: ChallengesData }) {
               )}
             </div>
           </div>
+
+          {/* Student Check-In for Club Host Record */}
+          <form
+            onSubmit={handleIdentitySave}
+            className="mt-5 p-4 rounded-xl bg-card-white/90 border border-border-moss flex flex-col md:flex-row md:items-end gap-3"
+          >
+            <div className="flex-1 min-w-0">
+              <label
+                htmlFor="challenge-student-name"
+                className="block text-[11px] font-semibold uppercase tracking-wider text-muted-green mb-1"
+              >
+                Student Name (for club log)
+              </label>
+              <input
+                id="challenge-student-name"
+                type="text"
+                value={studentName}
+                onChange={(e) => setStudentName(e.target.value)}
+                placeholder="e.g. Aarav Kulkarni"
+                className="w-full px-3 py-2 rounded-md border border-border-moss bg-natural-white text-charcoal-green text-sm"
+              />
+            </div>
+            <div className="flex-1 min-w-0">
+              <label
+                htmlFor="challenge-student-email"
+                className="block text-[11px] font-semibold uppercase tracking-wider text-muted-green mb-1"
+              >
+                Email
+              </label>
+              <input
+                id="challenge-student-email"
+                type="email"
+                value={studentEmail}
+                onChange={(e) => setStudentEmail(e.target.value)}
+                placeholder="name@tcetmumbai.in"
+                className="w-full px-3 py-2 rounded-md border border-border-moss bg-natural-white text-charcoal-green text-sm"
+              />
+            </div>
+            <button
+              type="submit"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-forest hover:bg-forest-dark text-white text-xs sm:text-sm font-semibold transition-colors shrink-0"
+            >
+              <UserCheck className="w-4 h-4" />
+              <span>{identitySaved ? "Saved" : "Set Student Info"}</span>
+            </button>
+          </form>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6">
             {/* Weekly Checklist */}

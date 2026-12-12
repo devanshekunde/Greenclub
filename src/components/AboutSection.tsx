@@ -93,7 +93,7 @@ export function AboutSection() {
 
             <figure className="rounded-xl overflow-hidden border border-border-moss bg-card-white shadow-sm">
               <img
-                src="/Greenclub/images/nature-cleanup.png"
+                src="/images/nature-cleanup.png"
                 alt="TCET Green Club students standing behind green sacks of collected waste during a forest trail clean-up drive"
                 className="w-full h-56 sm:h-64 object-cover object-center"
               />

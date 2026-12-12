@@ -1,5 +1,10 @@
 import React from "react";
-import { Instagram, Linkedin, Mail, MapPin } from "lucide-react";
+import { Instagram, Linkedin, Mail, MapPin, MessageCircle } from "lucide-react";
+import {
+  CLUB_CONTACT_EMAIL,
+  CLUB_WHATSAPP_DISPLAY,
+  CLUB_WHATSAPP_NUMBER,
+} from "@/lib/whatsapp";
 
 const QUICK_LINKS = [
   { label: "Home", href: "#home" },
@@ -23,7 +28,7 @@ export function Footer() {
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-full bg-white p-0.5 overflow-hidden shrink-0">
                 <img
-                  src="/Greenclub/images/tcet-green-club-logo.png"
+                  src="/images/tcet-green-club-logo.png"
                   alt="TCET Green Club official logo"
                   className="w-full h-full object-contain"
                 />
@@ -103,15 +108,23 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="mailto:greenclub@tcetmumbai.in"
+                  href={`mailto:${CLUB_CONTACT_EMAIL}`}
                   className="inline-flex items-center gap-2 hover:text-white transition-colors"
                 >
                   <Mail className="w-4 h-4 text-[#7cc987]" />
-                  <span>greenclub@tcetmumbai.in</span>
+                  <span>{CLUB_CONTACT_EMAIL}</span>
                 </a>
-                <span className="block text-[11px] opacity-75 pl-6">
-                  (Placeholder contact email — update in Footer.tsx)
-                </span>
+              </li>
+              <li>
+                <a
+                  href={`https://wa.me/${CLUB_WHATSAPP_NUMBER}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4 text-[#7cc987]" />
+                  <span>{CLUB_WHATSAPP_DISPLAY}</span>
+                </a>
               </li>
             </ul>
           </div>

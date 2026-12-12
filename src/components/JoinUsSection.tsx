@@ -1,7 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, Sprout } from "lucide-react";
+import { CheckCircle2, Mail, MessageCircle, Sprout } from "lucide-react";
+import {
+  buildVolunteerMailtoUrl,
+  buildVolunteerWhatsAppUrl,
+  CLUB_CONTACT_EMAIL,
+  CLUB_WHATSAPP_DISPLAY,
+} from "@/lib/whatsapp";
+import { logHostRecord, saveActiveStudentIdentity } from "@/lib/recordClient";
 
 const INTEREST_AREAS = [
   "Tree Plantation & Care",
@@ -41,6 +48,8 @@ export function JoinUsSection() {
     branch: string;
     year: string;
     interests: string[];
+    whatsappUrl: string;
+    mailtoUrl: string;
   } | null>(null);
 
   const toggleInterest = (area: string) => {
@@ -71,11 +80,31 @@ export function JoinUsSection() {
       return;
     }
 
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedPhone = phone.trim();
+    const trimmedNote = note.trim();
+
+    const payload = {
+      name: trimmedName,
+      email: trimmedEmail,
+      branch,
+      year,
+      phone: trimmedPhone || undefined,
+      interests,
+      note: trimmedNote || undefined,
+    };
+
+    const whatsappUrl = buildVolunteerWhatsAppUrl(payload);
+    const mailtoUrl = buildVolunteerMailtoUrl(payload);
+
     const record = {
-      name: name.trim(),
+      name: trimmedName,
       branch,
       year,
       interests,
+      whatsappUrl,
+      mailtoUrl,
     };
 
     try {
@@ -84,11 +113,35 @@ export function JoinUsSection() {
       );
       window.localStorage.setItem(
         "tcet-volunteer-signups",
-        JSON.stringify([...existing, { ...record, email: email.trim(), note }])
+        JSON.stringify([
+          ...existing,
+          {
+            name: trimmedName,
+            branch,
+            year,
+            interests,
+            email: trimmedEmail,
+            phone: trimmedPhone,
+            note: trimmedNote,
+          },
+        ])
       );
     } catch {
       // Ignore storage errors
     }
+
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    saveActiveStudentIdentity(trimmedName, trimmedEmail);
+    void logHostRecord({
+      type: "volunteer",
+      name: trimmedName,
+      email: trimmedEmail,
+      branch,
+      year,
+      phone: trimmedPhone,
+      interests,
+      note: trimmedNote,
+    });
 
     setErrors({});
     setSubmittedVolunteer(record);
@@ -144,19 +197,42 @@ export function JoinUsSection() {
                 </h3>
                 <p className="text-sm sm:text-base text-muted-green leading-relaxed">
                   Your volunteer profile ({submittedVolunteer.branch} ·{" "}
-                  {submittedVolunteer.year}) has been recorded locally for{" "}
+                  {submittedVolunteer.year}) has been prepared for{" "}
                   <strong className="text-charcoal-green">
                     {submittedVolunteer.interests.join(", ")}
-                  </strong>
-                  . Look out for our next campus meet-up notice.
+                  </strong>{" "}
+                  and routed to WhatsApp ({CLUB_WHATSAPP_DISPLAY}). You can also
+                  send a copy to{" "}
+                  <strong className="text-charcoal-green">
+                    {CLUB_CONTACT_EMAIL}
+                  </strong>{" "}
+                  below.
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setSubmittedVolunteer(null)}
-                  className="px-4 py-2 rounded-md border border-border-moss text-sm font-semibold text-charcoal-green hover:bg-mint/60 transition-colors"
-                >
-                  Register another student
-                </button>
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <a
+                    href={submittedVolunteer.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-leaf hover:bg-leaf-hover text-white text-sm font-semibold transition-colors shadow-sm"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Send Details on WhatsApp</span>
+                  </a>
+                  <a
+                    href={submittedVolunteer.mailtoUrl}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-forest hover:bg-forest-dark text-white text-sm font-semibold transition-colors shadow-sm"
+                  >
+                    <Mail className="w-4 h-4" />
+                    <span>Send Details via Email</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setSubmittedVolunteer(null)}
+                    className="px-4 py-2.5 rounded-md border border-border-moss text-sm font-semibold text-charcoal-green hover:bg-mint/60 transition-colors"
+                  >
+                    Register another student
+                  </button>
+                </div>
               </div>
             ) : (
               <form
@@ -326,8 +402,8 @@ export function JoinUsSection() {
 
                 <div className="pt-1 flex flex-wrap items-center justify-between gap-3">
                   <span className="text-xs text-muted-green">
-                    Client-side demo form — connect to Google Forms/Supabase when
-                    deploying.
+                    Routes details to WhatsApp ({CLUB_WHATSAPP_DISPLAY}) and{" "}
+                    {CLUB_CONTACT_EMAIL}, and saves locally.
                   </span>
                   <button
                     type="submit"

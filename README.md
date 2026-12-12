@@ -78,5 +78,10 @@ Current photos included from the club photo pack:
 
 To replace any image, drop a new image with the same filename into `public/images/`, or update the `"image"` path in `/data/events.json` and `/data/initiatives.json`.
 
-### 5. Update Contact Email & Social Links
-Edit the email placeholder (`greenclub@tcetmumbai.in`) or social URLs inside `src/components/Footer.tsx`.
+### 5. Update Contact Email & WhatsApp Number
+Edit `CLUB_WHATSAPP_NUMBER`, `CLUB_WHATSAPP_DISPLAY`, and `CLUB_CONTACT_EMAIL` inside `src/lib/whatsapp.ts` (currently `+91 9892357900` and `devanshekunde89@gmail.com`). Social URLs live in `src/components/Footer.tsx`.
+
+### 6. Host-Only Excel Log (`host-data/tcet-green-club-records.xlsx`)
+- Student volunteer sign-ups, event registrations, and Weekly Green Challenges completions/resets are appended server-side to `host-data/tcet-green-club-records.xlsx` across three sheets (`Weekly_Green_Challenges`, `Volunteer_Signups`, `Event_Registrations`).
+- `host-data/` lives outside `public/` and is listed in `.gitignore`. `GET /api/records` always returns `403 Forbidden`, so website visitors cannot read or download the Excel file—only the host on the server machine can open it directly.
+- *Hosting note:* Local/VPS Node.js hosting (`npm run start` / `npm run dev`) persists rows directly to disk; serverless platforms like Vercel use ephemeral filesystems and would need an external database or Google Sheet if deployed there.
