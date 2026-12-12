@@ -8,7 +8,7 @@
     "location": "TCET East Lawn & Boundary Belt, Kandivali (E)",
     "category": "Plantation",
     "spotsLeft": 34,
-    "image": "/images/tree-plantation.png",
+    "image": "/Greenclub/images/tree-plantation.png",
     "description": "Planting 60 native saplings—neem, bakul, and jamun—around the east perimeter with protective bamboo mesh and drip bottles built from reused PET containers.",
     "highlights": [
       "Soil conditioning using hostel kitchen compost",
@@ -25,7 +25,7 @@
     "location": "Aksa Beach North Stretch, Malad West",
     "category": "Clean-up",
     "spotsLeft": 48,
-    "image": "/images/beach-cleanup.png",
+    "image": "/Greenclub/images/beach-cleanup.png",
     "description": "Early-morning coastal clean-up followed by a 30-minute brand-and-polymer audit so our collected data feeds directly into Mumbai citizen science logs.",
     "highlights": [
       "Meeting point at Kandivali station (East) at 6:15 AM",
@@ -42,7 +42,7 @@
     "location": "TCET Quadrangle & Innovation Porch",
     "category": "Circular Craft",
     "spotsLeft": 25,
-    "image": "/images/nirmalya-drive.png",
+    "image": "/Greenclub/images/nirmalya-drive.png",
     "description": "Turn discarded workshop acrylics, cardboard reels, cotton banners, and festival cloth into tote bags, desk organizers, and lab signage.",
     "highlights": [
       "Open to all branches—no prior craft experience needed",
@@ -59,7 +59,7 @@
     "location": "Academic Blocks A–D & Rainwater Recharge Pits",
     "category": "Conservation",
     "spotsLeft": 30,
-    "image": "/images/nature-cleanup.png",
+    "image": "/Greenclub/images/nature-cleanup.png",
     "description": "Walk the campus with civil and mechanical volunteers to measure tap flow rates, spot RO reject reuse opportunities, and inspect percolation pits before monsoon.",
     "highlights": [
       "Guided by faculty & ACWADAM groundwater methodology",
@@ -75,7 +75,7 @@
     "displayDate": "18 Sep 2026",
     "location": "Thakur Complex & Kandivali East Pandals",
     "category": "Nirmalya Drive",
-    "image": "/images/nirmalya-drive.png",
+    "image": "/Greenclub/images/nirmalya-drive.png",
     "description": "Collected floral offerings from 14 local Ganeshotsav pandals in collaboration with community partners, keeping marigold and hibiscus petals out of Mithi & coastal waters.",
     "highlights": [
       "210 kg of floral waste sorted from plastic garlands",
@@ -91,7 +91,7 @@
     "displayDate": "9 Aug 2026",
     "location": "Sanjay Gandhi National Park Perimeter, Borivali East",
     "category": "Clean-up",
-    "image": "/images/nature-cleanup.png",
+    "image": "/Greenclub/images/nature-cleanup.png",
     "description": "Forty-two TCET students cleared single-use wrappers, PET bottles, and glass shards along a 2.4 km monsoon trail adjacent to the forest edge.",
     "highlights": [
       "29 sacks of non-biodegradable litter removed and weighed",
@@ -107,7 +107,7 @@
     "displayDate": "22 Apr 2026",
     "location": "TCET Auditorium, 5th Floor",
     "category": "Awareness",
-    "image": "/images/tree-plantation.png",
+    "image": "/Greenclub/images/tree-plantation.png",
     "description": "Earth Day documentary screening on urban wetlands in Mumbai, followed by a candid panel on heat-island mitigation around Kandivali and student engineering pitches.",
     "highlights": [
       "140+ students attended across FE to BE",
@@ -123,7 +123,7 @@
     "displayDate": "15 Aug 2023",
     "location": "TCET Courtyard, Thakur Village",
     "category": "Milestone",
-    "image": "/images/tree-plantation.png",
+    "image": "/Greenclub/images/tree-plantation.png",
     "description": "Where TCET Green Club began—our founding batch of students planted the first shaded courtyard saplings and signed the campus sustainability charter.",
     "highlights": [
       "Established in August 2023 with 35 founding members",

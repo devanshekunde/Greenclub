@@ -28,7 +28,7 @@ export function Footer() {
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-full bg-white p-0.5 overflow-hidden shrink-0">
                 <img
-                  src="/images/tcet-green-club-logo.png"
+                  src="/Greenclub/images/tcet-green-club-logo.png"
                   alt="TCET Green Club official logo"
                   className="w-full h-full object-contain"
                 />

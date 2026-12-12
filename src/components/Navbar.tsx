@@ -30,7 +30,7 @@ export function Navbar() {
           >
             <div className="w-10 h-10 rounded-full bg-white p-0.5 overflow-hidden shrink-0 ring-1 ring-white/25">
               <img
-                src="/images/tcet-green-club-logo.png"
+                src="/Greenclub/images/tcet-green-club-logo.png"
                 alt="TCET Green Club emblem"
                 className="w-full h-full object-contain"
               />

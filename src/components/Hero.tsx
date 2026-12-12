@@ -81,7 +81,7 @@ export function Hero() {
             <div className="relative pb-10 sm:pb-12 pl-0 sm:pl-6">
               <figure className="relative rounded-xl overflow-hidden border border-white/15 shadow-2xl bg-deep-forest">
                 <img
-                  src="/images/tree-plantation.png"
+                  src="/Greenclub/images/tree-plantation.png"
                   alt="TCET Green Club student volunteers gathered around a newly planted campus sapling with protective green mesh and awareness posters"
                   className="w-full h-[270px] sm:h-[340px] object-cover object-center"
                 />
@@ -94,7 +94,7 @@ export function Hero() {
               {/* Overlapping second real photo card */}
               <figure className="hidden sm:block sm:w-64 md:w-72 absolute -bottom-2 -left-2 rounded-lg overflow-hidden border-2 border-earth-beige/90 shadow-xl bg-deep-forest">
                 <img
-                  src="/images/beach-cleanup.png"
+                  src="/Greenclub/images/beach-cleanup.png"
                   alt="TCET Green Club students posing together after a morning coastal clean-up drive in Mumbai"
                   className="w-full h-36 object-cover object-center"
                 />
