@@ -1,0 +1,98 @@
+[
+  {
+    "id": "tree-plantation",
+    "title": "Tree Plantation Drive",
+    "shortTag": "Urban Canopy",
+    "summary": "Planting hardy, native Maharashtra species across TCET and Kandivali East—and actually tending them through the summer.",
+    "image": "/images/tree-plantation.png",
+    "imageAlt": "TCET Green Club students around a newly planted sapling with green protective mesh and awareness posters",
+    "frequency": "Monsoon & Winter Drives",
+    "collaborators": "TCET NSS & Campus Maintenance",
+    "whatWeDo": [
+      "Select native species like neem, karanj, bakul, and jamun that support local birds and pollinators.",
+      "Build bamboo-and-mesh guards and reuse punctured plastic bottles for slow-drip root watering.",
+      "Assign student buddy teams to monitor each sapling's growth across two semesters."
+    ],
+    "impactNote": "Over 420 saplings planted (placeholder baseline metric) with scheduled summer mulching."
+  },
+  {
+    "id": "nirmalya-se-navrachana",
+    "title": "Nirmalya Se Navrachana",
+    "shortTag": "Festival Circularity",
+    "summary": "Collecting Ganeshotsav & Navratri floral offerings from local pandals and turning them into compost, natural dyes, and incense.",
+    "image": "/images/nirmalya-drive.png",
+    "imageAlt": "TCET Green Club students holding their banner in front of a decorated Ganesh pandal during Nirmalya Se Navrachana",
+    "frequency": "Every September–October",
+    "collaborators": "Thakur Complex Mandals & CEE",
+    "whatWeDo": [
+      "Set up clearly labelled nirmalya collection bins outside campus and neighbourhood pandals.",
+      "Separate biodegradable marigold and durva grass from plastic ribbons and thermocol.",
+      "Sun-dry petals in the club workspace to craft chemical-free gulal and compost batches."
+    ],
+    "impactNote": "Prevents hundreds of kilos of floral waste from choking local drains and coastal creeks."
+  },
+  {
+    "id": "beach-nature-cleanups",
+    "title": "Beach & Nature Clean-ups",
+    "shortTag": "Coastal & Forest Care",
+    "summary": "Early-morning clean-up drives along Aksa, Versova, and the Sanjay Gandhi National Park buffer zone—always paired with waste sorting.",
+    "image": "/images/beach-cleanup.png",
+    "imageAlt": "Large group of TCET Green Club student volunteers gathered on a Mumbai beach during a morning clean-up drive",
+    "frequency": "Bi-monthly Weekends",
+    "collaborators": "UNICEF Maharashtra Youth Network",
+    "whatWeDo": [
+      "Mobilize 40–70 student volunteers with reusable cloth gloves and colour-coded sacks.",
+      "Catalog collected litter by material type so drives generate actionable data, not just bags.",
+      "Hand over sorted dry plastics and glass directly to verified recycling partners."
+    ],
+    "impactNote": "Combines beach clean-ups at Aksa/Versova with forested SGNP trail drives."
+  },
+  {
+    "id": "upcycle-utsav",
+    "title": "Upcycle Utsav",
+    "shortTag": "Zero-Waste Craft",
+    "summary": "Campus-wide maker fairs where college banners, lab cardboard, e-scrap, and old denim become usable campus stationery and decor.",
+    "image": "/images/nature-cleanup.png",
+    "imageAlt": "TCET Green Club volunteers standing behind sorted green waste collection bags under forest canopy",
+    "frequency": "Once per Semester",
+    "collaborators": "TCET Student Council & Fine Arts",
+    "whatWeDo": [
+      "Collect discarded fest flex banners, single-sided assignment sheets, and clean glass jars.",
+      "Host peer-led stitching, bookbinding, and planter-making tables in the courtyard.",
+      "Donate finished notebooks and pencil pouches to nearby municipal schools."
+    ],
+    "impactNote": "Keeps college fest waste in circulation and turns sustainability into hands-on design."
+  },
+  {
+    "id": "eco-cinema",
+    "title": "Eco Cinema",
+    "shortTag": "Film & Dialogue",
+    "summary": "Afternoon screenings of climate, water, and urban ecology documentaries followed by sharp, honest student conversations.",
+    "image": "/images/tree-plantation.png",
+    "imageAlt": "TCET students holding environmental awareness placards on campus",
+    "frequency": "Monthly Screening",
+    "collaborators": "CEE & Student Literary Circle",
+    "whatWeDo": [
+      "Curate short films on Mumbai mangroves, Western Ghats biodiversity, and e-waste.",
+      "Host 20-minute open-mic debates connecting film themes to engineering choices.",
+      "Keep every screening 100% single-use plastic free."
+    ],
+    "impactNote": "Turns passive awareness into engineering curiosity and project teams."
+  },
+  {
+    "id": "water-audits",
+    "title": "Water Audits",
+    "shortTag": "Hydrology & Audits",
+    "summary": "Mapping campus water inflow, RO reject streams, aerator efficiency, and monsoon rainwater recharge capacity across TCET blocks.",
+    "image": "/images/nirmalya-drive.png",
+    "imageAlt": "TCET Green Club core student team presenting club initiatives with partner logos",
+    "frequency": "Pre-Monsoon & Winter",
+    "collaborators": "ACWADAM & Civil Dept.",
+    "whatWeDo": [
+      "Measure tap flow rates across washrooms and drinking water stations to spot leaks early.",
+      "Track RO reject water volumes that can be routed to floor cleaning and garden irrigation.",
+      "Document findings in a clear report shared with campus facility teams."
+    ],
+    "impactNote": "Grounded in ACWADAM's participatory groundwater and campus audit frameworks."
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "smart-irrigation",
+    "title": "Solar-Assisted Smart Drip Irrigation",
+    "category": "IoT & Water Conservation",
+    "status": "Deployed in East Lawn",
+    "team": "Aarav Kulkarni (EXTC), Sneha Nair (COMP), Rohan Sawant (MECH)",
+    "semester": "2025–26",
+    "problem": "Campus garden beds were watered on fixed morning schedules regardless of monsoon humidity or soil moisture, leading to runoff and soggy root zones.",
+    "solution": "Built a low-power ESP32 + capacitive soil moisture node powered by a 10W solar panel and LiFePO4 battery, actuating a 12V solenoid valve only when root-zone moisture drops below 28%.",
+    "results": "Cut irrigation water use on the 180 sq.m test bed by roughly 38% over two dry-season months while keeping sapling survival above 92%."
+  },
+  {
+    "id": "solar-charging-bench",
+    "title": "Campus Solar Device Charging Station",
+    "category": "Renewable Energy",
+    "status": "Prototype Active",
+    "team": "Tanvi Deshmukh (ELEC), Pranav Joshi (MECH), Kabir Verma (IT)",
+    "semester": "2025–26",
+    "problem": "Students studying in open courtyard seating had no off-grid outlets for phones or microcontroller kits during outdoor club workshops.",
+    "solution": "Designed a shaded timber-and-steel canopy bench topped with two 100W monocrystalline panels, MPPT charge controller, and fused USB-C PD + 5V weatherproof ports.",
+    "results": "Delivers up to 160W peak clean DC power during afternoon hours and powers the club's field megaphone and soil-testing kits."
+  },
+  {
+    "id": "rainwater-harvesting-model",
+    "title": "Rooftop Rainwater Percolation & First-Flush Model",
+    "category": "Hydrology & Civil Design",
+    "status": "Campus Pilot",
+    "team": "Meera Iyer (CIVIL), Siddharth Patil (CIVIL), Yashika Shah (AIML)",
+    "semester": "2024–25",
+    "problem": "Mumbai's intense June–September downpours overwhelm storm drains around Thakur Village while borewells dip during April–May.",
+    "solution": "Constructed a scaled working model and rooftop audit using ACWADAM aquifer guidelines: a mechanical first-flush diverter, dual gravel-sand-charcoal filter, and recharge pit sizing calculator.",
+    "results": "Presented to college administration; informed maintenance desilting of two existing campus recharge pits capturing an estimated 1.4 lakh litres per monsoon."
+  },
+  {
+    "id": "waste-segregation-unit",
+    "title": "Optical & Inductive Smart Waste Segregator",
+    "category": "Embedded Systems & Circularity",
+    "status": "Lab Tested",
+    "team": "Devansh Mehta (COMP), Riya Tiwari (EXTC), Omkar Shinde (MECH)",
+    "semester": "2025–26",
+    "problem": "Canteen and corridor dustbins frequently receive mixed wet and dry waste, contaminating recyclable paper cups and PET bottles.",
+    "solution": "Paired a moisture sensor, inductive proximity coil, and lightweight camera classifier on a Raspberry Pi to tilt a servo chute into Wet, Dry-Recyclable, and Metal compartments.",
+    "results": "Achieved 89% sorting accuracy across 400 campus canteen test items and reduced cross-contaminated dry waste in trial runs."
+  }
+]

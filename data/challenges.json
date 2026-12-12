@@ -1,0 +1,60 @@
+{
+  "demoNotice": "Interactive Demo — Your checked habits, Green Points, and unlocked badges are saved locally in this browser via localStorage.",
+  "challenges": [
+    {
+      "id": "reusable-bottle",
+      "title": "Carry a steel bottle & tiffin all week",
+      "detail": "Skip single-use PET bottles and disposable food containers at the TCET canteen for 5 days straight.",
+      "points": 25,
+      "category": "Zero Waste"
+    },
+    {
+      "id": "adopt-sapling",
+      "title": "Water & mulch a campus sapling",
+      "detail": "Check one tagged sapling on the East Lawn or Courtyard, clear weeds around its base, and water with grey/leftover bottle water.",
+      "points": 35,
+      "category": "Plantation"
+    },
+    {
+      "id": "segregate-desk",
+      "title": "Separate dry e-waste & paper in your hostel/home",
+      "detail": "Collect dead batteries, cables, and single-sided printouts into a dedicated box for Upcycle Utsav drop-off.",
+      "points": 30,
+      "category": "Recycling"
+    },
+    {
+      "id": "tap-check",
+      "title": "Report a dripping tap or running lab AC",
+      "detail": "Spot and flag one water leak or idle classroom light/AC to floor maintenance or the Green Club log.",
+      "points": 30,
+      "category": "Water & Energy"
+    },
+    {
+      "id": "metro-walk",
+      "title": "Walk or carpool from Kandivali / Thakur Village",
+      "detail": "Replace solo auto/bike commutes twice this week with walking, cycling, or shared transit.",
+      "points": 20,
+      "category": "Low Carbon"
+    }
+  ],
+  "badges": [
+    {
+      "id": "first-plantation",
+      "title": "First Plantation",
+      "threshold": 35,
+      "description": "Earned by reaching 35+ Green Points and nurturing campus greenery."
+    },
+    {
+      "id": "recycling-hero",
+      "title": "Recycling Hero",
+      "threshold": 80,
+      "description": "Earned at 80+ Green Points for keeping dry waste and e-scrap circular."
+    },
+    {
+      "id": "water-saver",
+      "title": "Water Saver",
+      "threshold": 120,
+      "description": "Earned at 120+ Green Points by championing conservation across campus."
+    }
+  ]
+}

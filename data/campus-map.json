@@ -1,0 +1,62 @@
+[
+  {
+    "id": "east-lawn-plantation",
+    "name": "East Lawn Native Plantation Belt",
+    "zoneType": "Plantation Area",
+    "x": 80,
+    "y": 35,
+    "status": "45+ young native saplings",
+    "summary": "Our primary campus tree-care stretch along the eastern perimeter—home to neem, bakul, and jamun saplings protected by bamboo guards.",
+    "action": "Check the Smart Irrigation moisture sensor box near the neem cluster."
+  },
+  {
+    "id": "central-courtyard",
+    "name": "Central Courtyard & Solar Bench",
+    "zoneType": "Green Zone",
+    "x": 49,
+    "y": 48,
+    "status": "Shaded student hub",
+    "summary": "Gathering spot for Upcycle Utsav tables, Eco Cinema sign-ups, and our student-built solar USB charging canopy.",
+    "action": "Drop clean single-sided A4 sheets in the courtyard paper-reuse crate."
+  },
+  {
+    "id": "rainwater-pit",
+    "name": "Academic Block B Rainwater Recharge Pit",
+    "zoneType": "Water Conservation",
+    "x": 15,
+    "y": 40,
+    "status": "Audited pre-monsoon",
+    "summary": "Receives rooftop runoff channeled through a first-flush gravel filter before percolating into the local aquifer.",
+    "action": "Monitored twice a year during the ACWADAM-inspired Water Audit Walk."
+  },
+  {
+    "id": "canteen-segregation",
+    "name": "Canteen Twin-Bin & Compost Bay",
+    "zoneType": "Waste Point",
+    "x": 22,
+    "y": 74,
+    "status": "Active wet/dry split",
+    "summary": "Colour-coded wet food-scrap and dry recyclable bins positioned outside the canteen, plus the test bay for the Smart Waste Segregator.",
+    "action": "Rinse containers briefly before placing them in the dry-recyclable chute."
+  },
+  {
+    "id": "nirmalya-ewaste-corner",
+    "name": "Main Gate Nirmalya & E-Waste Drop",
+    "zoneType": "Waste Point",
+    "x": 68,
+    "y": 80,
+    "status": "Open on weekdays",
+    "summary": "Collection point near the Thakur Village entry gate for dead batteries, tangled chargers, and seasonal Nirmalya floral offerings.",
+    "action": "Bring small e-waste items here instead of regular dustbins."
+  },
+  {
+    "id": "herb-biodiversity-patch",
+    "name": "Quadrangle Pollinator & Herb Patch",
+    "zoneType": "Green Zone",
+    "x": 62,
+    "y": 51,
+    "status": "18 native herb species",
+    "summary": "Compact biodiversity corner planted with tulsi, lemongrass, hibiscus, and flowering shrubs attracting butterflies between lectures.",
+    "action": "Look for QR species tags prepared by first-year volunteers."
+  }
+]

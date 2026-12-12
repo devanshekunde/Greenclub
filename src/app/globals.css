@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Required TCET Green Club Colour System */
+  --color-forest: #1e462f;
+  --color-forest-dark: #132e1f;
+  --color-deep-forest: #0f2418;
+  --color-natural-white: #f7f5ee;
+  --color-leaf: #3a7d44;
+  --color-leaf-hover: #2f6837;
+  --color-mint: #e8f2ea;
+  --color-card-white: #fdfcf7;
+  --color-earth-beige: #eae2cf;
+  --color-earth-sand: #dfd5be;
+  --color-charcoal-green: #192b20;
+  --color-muted-green: #455b4c;
+  --color-border-moss: #cbd6cb;
+  --color-on-dark: #f4f1e8;
+  --color-on-dark-muted: #c4d3c7;
+
+  /* RGB channels so Tailwind opacity modifiers (/90, /65, etc.) work cleanly */
+  --rgb-forest: 30 70 47;
+  --rgb-forest-dark: 19 46 31;
+  --rgb-deep-forest: 15 36 24;
+  --rgb-natural-white: 247 245 238;
+  --rgb-leaf: 58 125 68;
+  --rgb-leaf-hover: 47 104 55;
+  --rgb-mint: 232 242 234;
+  --rgb-card-white: 253 252 247;
+  --rgb-earth-beige: 234 226 207;
+  --rgb-earth-sand: 223 213 190;
+  --rgb-charcoal-green: 25 43 32;
+  --rgb-muted-green: 69 91 76;
+  --rgb-border-moss: 203 214 203;
+}
+
+/* Optional dark mode strictly preserving the forest/earth/leaf palette */
+html.dark {
+  --color-forest: #163624;
+  --color-forest-dark: #0e2217;
+  --color-deep-forest: #09170f;
+  --color-natural-white: #122118;
+  --color-leaf: #4c9a58;
+  --color-leaf-hover: #5cae68;
+  --color-mint: #1a3123;
+  --color-card-white: #172b1f;
+  --color-earth-beige: #1c2d22;
+  --color-earth-sand: #25392c;
+  --color-charcoal-green: #eef0e6;
+  --color-muted-green: #b7c7ba;
+  --color-border-moss: #2b4535;
+  --color-on-dark: #f4f1e8;
+  --color-on-dark-muted: #c4d3c7;
+
+  --rgb-forest: 22 54 36;
+  --rgb-forest-dark: 14 34 23;
+  --rgb-deep-forest: 9 23 15;
+  --rgb-natural-white: 18 33 24;
+  --rgb-leaf: 76 154 88;
+  --rgb-leaf-hover: 92 174 104;
+  --rgb-mint: 26 49 35;
+  --rgb-card-white: 23 43 31;
+  --rgb-earth-beige: 28 45 34;
+  --rgb-earth-sand: 37 57 44;
+  --rgb-charcoal-green: 238 240 230;
+  --rgb-muted-green: 183 199 186;
+  --rgb-border-moss: 43 69 53;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-natural-white);
+  color: var(--color-charcoal-green);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle organic paper grain texture overlay */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Accessible high-visibility focus rings */
+:focus-visible {
+  outline: 3px solid #63b56f;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

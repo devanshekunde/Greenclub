@@ -1,0 +1,51 @@
+{
+  "_comment": "PLACEHOLDER DATA: All numerical values below are sample placeholder figures for demonstration. Replace them with verified TCET Green Club records.",
+  "isPlaceholder": true,
+  "lastUpdated": "Placeholder — Update with current semester audit",
+  "headlineMetrics": [
+    {
+      "id": "trees-planted",
+      "label": "Native Saplings Planted",
+      "value": 420,
+      "suffix": "+",
+      "note": "PLACEHOLDER — Campus & Kandivali belt"
+    },
+    {
+      "id": "waste-diverted",
+      "label": "Waste Diverted & Recycled",
+      "value": 1850,
+      "suffix": " kg",
+      "note": "PLACEHOLDER — Clean-ups & Upcycle Utsav"
+    },
+    {
+      "id": "nirmalya-reclaimed",
+      "label": "Festival Nirmalya Composted",
+      "value": 640,
+      "suffix": " kg",
+      "note": "PLACEHOLDER — Turned into incense & dye"
+    },
+    {
+      "id": "active-volunteers",
+      "label": "Student Volunteers",
+      "value": 280,
+      "suffix": "+",
+      "note": "PLACEHOLDER — Across all engineering branches"
+    }
+  ],
+  "annualGoal": {
+    "_comment": "PLACEHOLDER annual target for the progress ring",
+    "title": "2026–27 Campus Zero-Waste & Canopy Target",
+    "current": 74,
+    "target": 100,
+    "unit": "%",
+    "summary": "74% of our annual sapling survival, audit, and nirmalya recovery goals met (placeholder figure)."
+  },
+  "monthlyImpact": [
+    { "month": "Jul", "wasteKg": 190, "saplings": 85, "volunteers": 62 },
+    { "month": "Aug", "wasteKg": 260, "saplings": 110, "volunteers": 94 },
+    { "month": "Sep", "wasteKg": 380, "saplings": 45, "volunteers": 120 },
+    { "month": "Oct", "wasteKg": 210, "saplings": 35, "volunteers": 68 },
+    { "month": "Nov", "wasteKg": 295, "saplings": 70, "volunteers": 82 },
+    { "month": "Dec", "wasteKg": 315, "saplings": 75, "volunteers": 88 }
+  ]
+}
